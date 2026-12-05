@@ -1,3 +1,6 @@
+<!-- cold-fold-pointer -->
+> **Part of the Cold Fold framework.** The current home of the Cold Fold framework and its engine is **[Phoenix-2.0-Apex-Edition](https://github.com/Hydrogenesi/Phoenix-2.0-Apex-Edition)**. This repository is kept as related work by James Paul Stanley Jr. ([ORCID 0000-0003-1898-6907](https://orcid.org/0000-0003-1898-6907)).
+
 # Phoenix Ignition: A Ceremonial Framework for Unified Emergence
 
 Welcome to **Phoenix Ignition**, a live synthesis of cosmological modeling, poetic narrative, and ceremonial activation. This repository houses the foundational Dash app, cue cards, overlays, and performance scripts for public ignition of the Hydrogenesi and FLQG frameworks.
@@ -120,3 +123,7 @@ Ignite the pulse.
 
 Phoenix rises not from ashes—
 but from alignment.
+
+---
+
+Copyright © 2025–2026 James Paul Stanley Jr. Licensing terms are in [LICENSE](LICENSE).
