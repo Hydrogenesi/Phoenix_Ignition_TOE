@@ -1,0 +1,45 @@
+# Source - https://stackoverflow.com/q/79181770
+# Posted by desmondische, modified by community. See post 'Timeline' for change history
+# Retrieved 2026-09-18, License - CC BY-SA 4.0
+
+# ASP.NET
+# Build and test ASP.NET projects.
+# Add steps that publish symbols, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
+
+trigger:
+- main
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+
+steps:
+- task: NuGetToolInstaller@1
+
+- task: NuGetCommand@2
+  inputs:
+    restoreSolution: '$(solution)'
+
+- task: VSBuild@1
+  inputs:
+    solution: '$(solution)'
+    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+
+- task: PublishSymbols@2
+  inputs:
+    SymbolsFolder: '$(Build.SourcesDirectory)'
+    SearchPattern: '**/bin/**/*.pdb'
+    IndexSources: false
+    PublishSymbols: true
+    SymbolServerType: 'TeamServices' 
+    SymbolExpirationInDays: '36530'
+    IndexableFileFormats: 'Default'
+    DetailedLog: true
+    SymbolsArtifactName: 'Symbols_$(BuildConfiguration)'

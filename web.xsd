@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="configuration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="system.webServer">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="webSocket">
+                <xs:complexType>
+                  <xs:attribute name="enabled" type="xs:boolean" use="required" />
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="handlers">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="add">
+                      <xs:complexType>
+                        <xs:attribute name="name" use="required" />
+                        <xs:attribute name="path" use="required" />
+                        <xs:attribute name="verb" use="required" />
+                        <xs:attribute name="modules" use="required" />
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="rewrite">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="rules">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="rule" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:sequence minOccurs="0">
+                                <xs:element name="match" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:attribute name="url" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="action" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:attribute name="type" use="required" />
+                                    <xs:attribute name="url" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                                <xs:element name="conditions" minOccurs="0">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element name="add">
+                                        <xs:complexType>
+                                          <xs:attribute name="input" use="required" />
+                                          <xs:attribute name="matchType" use="required" />
+                                          <xs:attribute name="negate" use="required" />
+                                        </xs:complexType>
+                                      </xs:element>
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                              <xs:attribute name="name" use="required" />
+                              <xs:attribute name="patternSyntax" />
+                              <xs:attribute name="stopProcessing" type="xs:boolean" />
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="security">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="requestFiltering">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="hiddenSegments">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="remove">
+                                  <xs:complexType>
+                                    <xs:attribute name="segment" use="required" />
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="httpErrors">
+                <xs:complexType>
+                  <xs:attribute name="existingResponse" use="required" />
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

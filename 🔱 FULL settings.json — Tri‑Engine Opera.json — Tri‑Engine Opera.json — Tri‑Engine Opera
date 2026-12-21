@@ -1,0 +1,104 @@
+🔱 FULL settings.json — Tri‑Engine Operator Edition
+jsonc
+{
+  // ================================
+  // Tri‑Engine Custom Editor Labels
+  // ================================
+  "workbench.editor.customLabels.patterns": {
+
+    // -------------------------------
+    // EINSTEIN ENGINE
+    // -------------------------------
+    "**/einstein/**/*.java": "${filename} — EIN (${dirname})",
+    "/**/einstein/**/*.java": "${filename} — EIN (${dirname})",
+
+    // -------------------------------
+    // PHOENIX ENGINE
+    // -------------------------------
+    "**/phoenix/**/*.java": "${filename} — PHX (${dirname})",
+    "/**/phoenix/**/*.java": "${filename} — PHX (${dirname})",
+
+    // -------------------------------
+    // DYNAMO ENGINE
+    // -------------------------------
+    "**/dynamo/**/*.java": "${filename} — DYN (${dirname})",
+    "/**/dynamo/**/*.java": "${filename} — DYN (${dirname})",
+
+    // -------------------------------
+    // GOVERNANCE / PLATE 71
+    // -------------------------------
+    "**/governance/**/*.java": "Plate71 › ${filename}",
+    "/**/governance/**/*.java": "Plate71 › ${filename}",
+
+    // -------------------------------
+    // UNIFIED RUNNER
+    // -------------------------------
+    "**/runner/**/*.java": "Runner › ${filename}",
+    "/**/runner/**/*.java": "Runner › ${filename}",
+
+    // -------------------------------
+    // ORCHESTRATOR
+    // -------------------------------
+    "**/orchestrator/**/*.java": "Orchestrator › ${filename}",
+    "/**/orchestrator/**/*.java": "Orchestrator › ${filename}",
+
+    // -------------------------------
+    // CRESTSYNC SCRIPTS
+    // -------------------------------
+    "**/scripts/crestsync.*": "CrestSync › ${filename}",
+    "/**/scripts/crestsync.*": "CrestSync › ${filename}",
+
+    // -------------------------------
+    // TELEMETRY SERVER (Node)
+    // -------------------------------
+    "**/telemetry/**/*.js": "Telemetry › ${filename}",
+    "/**/telemetry/**/*.js": "Telemetry › ${filename}",
+
+    // -------------------------------
+    // FLIGHT DECK (React)
+    // -------------------------------
+    "**/frontend/src/**/*.jsx": "${filename} — FD (${dirname})",
+    "**/frontend/src/**/*.tsx": "${filename} — FD (${dirname})",
+    "/**/frontend/src/**/*.jsx": "${filename} — FD (${dirname})",
+    "/**/frontend/src/**/*.tsx": "${filename} — FD (${dirname})"
+  },
+
+  // ================================
+  // Carolina‑Blue Tab Accents
+  // ================================
+  "workbench.colorCustomizations": {
+    "tab.activeBackground": "#0B0C10",
+    "tab.activeForeground": "#4B9CD3",
+    "tab.inactiveBackground": "#1A2330",
+    "tab.inactiveForeground": "#8A90A0",
+    "tab.hoverBackground": "#14202A",
+    "tab.hoverForeground": "#4B9CD3",
+    "tab.border": "#4B9CD3",
+    "editorGroup.border": "#1A2330"
+  },
+
+  // ================================
+  // Explorer Folder Icon Mapping
+  // ================================
+  "explorer.fileNesting.patterns": {
+    "einstein": "EinsteinState.java, EinsteinService.java",
+    "phoenix": "PhoenixState.java, PhoenixService.java",
+    "dynamo": "DynamoState.java, DynamoService.java",
+    "governance": "GovernanceService.java, Plate71Status.java, ContradictionCascade.java",
+    "runner": "UnifiedRunnerService.java, UnifiedRunnerState.java",
+    "orchestrator": "OrchestratorController.java",
+    "crestsync": "CrestSyncService.java, CrestSyncResult.java, CrestSyncController.java",
+    "telemetry": "telemetry-server.js",
+    "frontend": "PhoenixFlightDeck.jsx, HUDBar.jsx, DivisionMeter.jsx"
+  },
+
+  // ================================
+  // General Workspace Enhancements
+  // ================================
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "boundary",
+  "editor.cursorBlinking": "smooth",
+  "editor.fontFamily": "Consolas, 'Courier New', monospace",
+  "editor.fontSize": 14
+}
+🔱 Your VS Code is now Tri‑Engine‑aware

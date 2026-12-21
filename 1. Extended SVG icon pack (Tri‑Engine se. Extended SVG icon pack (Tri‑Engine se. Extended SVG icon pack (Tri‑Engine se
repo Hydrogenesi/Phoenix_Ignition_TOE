@@ -1,0 +1,128 @@
+1. Extended SVG icon pack (Tri‑Engine set)
+Drop these into a folder like icons/ in your extension or workspace.
+
+icons/einstein.svg
+xml
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="3" width="14" height="10" rx="2" fill="#0B0C10" stroke="#4B9CD3" />
+  <circle cx="5" cy="8" r="2" fill="#4B9CD3" />
+  <circle cx="11" cy="8" r="2" fill="#1A2330" stroke="#4B9CD3" />
+</svg>
+icons/phoenix.svg
+xml
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="14" height="14" rx="3" fill="#0B0C10" />
+  <path d="M4 11 C5 7, 7 5, 10 4 C9 6, 8 8, 9 11 Z" fill="#4B9CD3" />
+</svg>
+icons/dynamo.svg
+xml
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="14" height="14" rx="3" fill="#0B0C10" />
+  <line x1="3" y1="8" x2="13" y2="8" stroke="#4B9CD3" stroke-width="2" />
+  <circle cx="8" cy="8" r="2" fill="#4B9CD3" />
+</svg>
+icons/governance.svg
+xml
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="12" height="12" rx="2" fill="#0B0C10" stroke="#4B9CD3" />
+  <path d="M4 11 L8 5 L12 11 Z" fill="#4B9CD3" />
+</svg>
+You can mirror this pattern for runner, orchestrator, crestsync, telemetry, frontend with similar Carolina‑Blue geometry.
+
+2. Tab decoration engine (EIN/PHX/DYN badges)
+Use a FileDecorationProvider in your extension to add badges based on path.
+
+src/tabDecorations.ts
+ts
+import * as vscode from "vscode";
+
+export class TriEngineDecorationProvider implements vscode.FileDecorationProvider {
+  onDidChangeFileDecorations?: vscode.Event<vscode.Uri | vscode.Uri[] | undefined>;
+
+  provideFileDecoration(uri: vscode.Uri): vscode.ProviderResult<vscode.FileDecoration> {
+    const path = uri.fsPath.toLowerCase();
+
+    if (path.includes("/einstein/")) {
+      return { badge: "E", tooltip: "Einstein Engine", color: new vscode.ThemeColor("tab.activeForeground") };
+    }
+    if (path.includes("/phoenix/")) {
+      return { badge: "P", tooltip: "Phoenix Engine", color: new vscode.ThemeColor("tab.activeForeground") };
+    }
+    if (path.includes("/dynamo/")) {
+      return { badge: "D", tooltip: "Dynamo Engine", color: new vscode.ThemeColor("tab.activeForeground") };
+    }
+
+    return undefined;
+  }
+}
+Wire it in extension.ts
+ts
+export function activate(context: vscode.ExtensionContext) {
+  const provider = new TriEngineDecorationProvider();
+  context.subscriptions.push(
+    vscode.window.registerFileDecorationProvider(provider)
+  );
+}
+3. Plate 71 badge overlays
+Extend the same provider to mark governance files:
+
+ts
+if (path.includes("/governance/")) {
+  return { badge: "71", tooltip: "Plate 71 Governance", color: new vscode.ThemeColor("tab.hoverForeground") };
+}
+You can refine this later by reading a manifest or status file and changing color based on Plate71Status (e.g., green for ACCEPT, red for REJECT_CONTRADICTION).
+
+4. Contradiction Cascade HUD inside VS Code
+Use the status bar + a small WebView panel.
+
+Status bar HUD
+ts
+let cascadeItem: vscode.StatusBarItem;
+
+export function activate(context: vscode.ExtensionContext) {
+  cascadeItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
+  cascadeItem.text = "$(warning) Cascade: NONE";
+  cascadeItem.tooltip = "Contradiction Cascade status";
+  cascadeItem.show();
+  context.subscriptions.push(cascadeItem);
+
+  // hook telemetry here
+}
+
+function updateCascade(collapse: string | null) {
+  if (!collapse) {
+    cascadeItem.text = "$(check) Cascade: NONE";
+    cascadeItem.color = new vscode.ThemeColor("statusBar.foreground");
+  } else {
+    cascadeItem.text = "$(warning) Cascade: " + collapse;
+    cascadeItem.color = new vscode.ThemeColor("errorForeground");
+  }
+}
+When telemetry sends:
+
+json
+{ "kind": "cascade", "collapse": "IDENTITY_COLLAPSE" }
+call updateCascade("IDENTITY_COLLAPSE").
+
+5. Telemetry‑driven file highlighting
+Use telemetry to decorate currently active engine files.
+
+Example: highlight files when engine is RUN:
+
+ts
+function applyTelemetry(payload: any) {
+  if (payload.kind === "engine") {
+    const state = payload.state;
+    const cycle = payload.cycle?.index;
+
+    vscode.window.setStatusBarMessage(`[ENGINE: ${state}] [CYCLE: ${cycle}]`, 3000);
+
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) return;
+
+    const path = editor.document.fileName.toLowerCase();
+    if (state === "RUN" && path.includes("/phoenix/")) {
+      vscode.window.showInformationMessage("Phoenix engine is RUN while editing this file.");
+    }
+  }
+}
